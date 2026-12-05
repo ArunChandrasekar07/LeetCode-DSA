@@ -1,6 +1,6 @@
 class Solution {
     public String resultingString(String s) {
-        Stack<Integer> st=new Stack<>();
+        Deque<Integer> st=new ArrayDeque<>(); /* Stack<>() also can be used */
         int i=0;
         while(i!=s.length()){
             if(st.size()!=0){
