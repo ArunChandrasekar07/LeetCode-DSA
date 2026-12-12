@@ -5,13 +5,13 @@ class Solution {
     public boolean dfs(int node){
         visited[node]=true;
         pathVisited[node]=true;
-        for(int neigh: li.get(node)){
-            if(!visited[neigh]){
-                if(dfs(neigh)){
+        for(int i:li.get(node)){
+            if(!visited[i]){
+                if(dfs(i)){
                     return true;
                 }
             }
-            else if(pathVisited[neigh]){
+            else if(pathVisited[i]){
                 return true;
             }
         }
