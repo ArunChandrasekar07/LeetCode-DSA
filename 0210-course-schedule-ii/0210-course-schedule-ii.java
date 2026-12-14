@@ -1,33 +1,33 @@
 class Solution {
-    List<List<Integer>> li=new ArrayList<>();
     public int[] findOrder(int numCourses, int[][] prerequisites) {
-        int[] indegree=new int[numCourses];
-        int index=0;
+        int[] inDegree=new int[numCourses];
         int[] ans=new int[numCourses];
-        Queue<Integer> q=new LinkedList<>();
+        int ind=0;
+        List<List<Integer>> li=new ArrayList<>();
         for(int i=0;i<numCourses;i++){
             li.add(new ArrayList<>());
         }
-        for(int[] p:prerequisites){
-            li.get(p[1]).add(p[0]);
-            indegree[p[0]]++;
+        for(int[] n:prerequisites){
+            li.get(n[1]).add(n[0]);
+            inDegree[n[0]]++;
         }
-        for(int i=0;i<indegree.length;i++){
-            if(indegree[i]==0){
+        Queue<Integer> q=new LinkedList<>();
+        for(int i=0;i<inDegree.length;i++){
+            if(inDegree[i]==0){
                 q.add(i);
             }
         }
         while(!q.isEmpty()){
-            int curr=q.poll();
-            ans[index++]=curr;
-            for(int next:li.get(curr)){
-                indegree[next]--;
-                if(indegree[next]==0){
+            int cur=q.poll();
+            ans[ind++]=cur;
+            for(int next:li.get(cur)){
+                inDegree[next]--;
+                if(inDegree[next]==0){
                     q.add(next);
                 }
             }
         }
-        if(index==numCourses){
+        if(ind==numCourses){
             return ans;
         }
         else{
