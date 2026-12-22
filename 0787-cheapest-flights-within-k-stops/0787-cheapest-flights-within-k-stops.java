@@ -19,6 +19,9 @@ class Solution {
             int node=cur[0];
             int price=cur[1];
             int stop=cur[2];
+            if(price>dis[node][stop]){
+                continue;
+            }
             if(node==dst){
                 return price;
             }
