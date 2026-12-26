@@ -1,6 +1,9 @@
 class Solution {
     public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
         List<Integer> ans=new ArrayList<>();
+        if (bulbs==null || bulbs.isEmpty()) {
+            return ans;
+        }
         Collections.sort(bulbs);
         int x=bulbs.get(0);
         int count=1;
