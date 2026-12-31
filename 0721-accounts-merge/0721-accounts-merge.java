@@ -1,16 +1,16 @@
 class Solution {
-    public static void union(int i,int j,int[] parent){
-        int Ra=find(parent,i);
-        int Rb=find(parent,j);
-        if(Ra!=Rb){
-            parent[Ra]=Rb;
+    public static int find(int i,int[] parent){
+        if(parent[i]==i){
+            return i;
         }
+        return parent[i]=find(parent[i],parent);
     }
-    public static int find(int[] parent,int check){
-        if(parent[check]==check){
-            return parent[check];
+    public static void union(int i,int j,int[] parent){
+        int rootA=find(i,parent);
+        int rootB=find(j,parent);
+        if(rootA!=rootB){
+            parent[rootA]=rootB;
         }
-        return parent[check]=find(parent,parent[check]);
     }
     public List<List<String>> accountsMerge(List<List<String>> accounts) {
         HashMap<String,Integer> hm=new HashMap<>();
@@ -29,14 +29,14 @@ class Solution {
             }
         }
         HashMap<Integer,List<String>> merged=new HashMap<>();
-        for(String x:hm.keySet()){
-            int root=find(parent,hm.get(x));
+        List<List<String>> ans=new ArrayList<>();
+        for(String mail:hm.keySet()){
+            int root=find(hm.get(mail),parent);
             if(!merged.containsKey(root)){
                 merged.put(root,new ArrayList<>());
             }
-            merged.get(root).add(x);
+            merged.get(root).add(mail);
         }
-        List<List<String>> ans=new ArrayList<>();
         for(int x:merged.keySet()){
             Collections.sort(merged.get(x));
             List<String> temp=new ArrayList<>();
